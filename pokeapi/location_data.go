@@ -15,13 +15,18 @@ type ShallowLocationAreasResponse struct {
 	} `json:"results"`
 }
 
-func GetLocationAreas(paginatedURL *string) (ShallowLocationAreasResponse, error) {
+func (c *PokeAPIClient) GetLocationAreas(paginatedURL *string) (ShallowLocationAreasResponse, error) {
 	url := BASE_URL + "/location-area/"
 	if paginatedURL != nil {
 		url = *paginatedURL
 	}
 
-	res, err := http.Get(url)
+	req, err := http.NewRequest("GET", url, nil)
+	if err != nil {
+		return ShallowLocationAreasResponse{}, err
+	}
+
+	res, err := c.httpClient.Do(req)
 	if err != nil {
 		return ShallowLocationAreasResponse{}, err
 	}

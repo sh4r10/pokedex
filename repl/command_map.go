@@ -7,7 +7,7 @@ import (
 )
 
 func commandMapNext(config *pokeapi.PokeAPIConfig) error {
-	response, err := pokeapi.GetLocationAreas(config.LocationAreaNextURL)
+	response, err := config.Client.GetLocationAreas(config.LocationAreaNextURL)
 	if err != nil {
 		return fmt.Errorf("An error occured while fetching data: %w", err)
 	}
@@ -28,7 +28,7 @@ func commandMapPrevious(config *pokeapi.PokeAPIConfig) error {
 		return nil
 	}
 
-	response, err := pokeapi.GetLocationAreas(config.LocationAreaPrevURL)
+	response, err := config.Client.GetLocationAreas(config.LocationAreaPrevURL)
 	if err != nil {
 		return fmt.Errorf("An error occured while fetching data: %w", err)
 	}
