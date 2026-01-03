@@ -2,9 +2,11 @@ package repl
 
 import (
 	"fmt"
+
+	"github.com/sh4r10/pokedexcli/pokeapi"
 )
 
-func commandHelp() error {
+func commandHelp(config *pokeapi.PokeAPIConfig) error {
 	fmt.Println("Welcome to the Pokedex!")
 	fmt.Println("Usage:")
 

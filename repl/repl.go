@@ -5,20 +5,32 @@ import (
 	"fmt"
 	"os"
 	"strings"
+
+	"github.com/sh4r10/pokedexcli/pokeapi"
 )
 
 type cliCommand struct {
 	name        string
 	description string
-	callback    func() error
+	callback    func(config *pokeapi.PokeAPIConfig) error
 }
 
 var suppportedCommands = map[string]cliCommand{}
 
-func StartREPL() {
+func StartREPL(config *pokeapi.PokeAPIConfig) {
 	scanner := bufio.NewScanner(os.Stdin)
 
 	suppportedCommands = map[string]cliCommand{
+		"map": {
+			name:        "map",
+			description: "Show the next 20 location areas",
+			callback:    commandMapNext,
+		},
+		"mapb": {
+			name:        "mapb",
+			description: "Show the previous 20 location areas",
+			callback:    commandMapPrevious,
+		},
 		"exit": {
 			name:        "exit",
 			description: "Exit the Pokedex",
@@ -51,9 +63,9 @@ func StartREPL() {
 			continue
 		}
 
-		err := command.callback()
+		err := command.callback(config)
 		if err != nil {
-			fmt.Println("An error occured while executing the command")
+			fmt.Println(err)
 			continue
 		}
 	}
