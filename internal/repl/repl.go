@@ -6,13 +6,13 @@ import (
 	"os"
 	"strings"
 
-	"github.com/sh4r10/pokedexcli/pokeapi"
+	"github.com/sh4r10/pokedexcli/internal/pokeapi"
 )
 
 type cliCommand struct {
 	name        string
 	description string
-	callback    func(config *pokeapi.PokeAPIConfig) error
+	callback    func(config *pokeapi.PokeAPIConfig, args []string) error
 }
 
 var suppportedCommands = map[string]cliCommand{}
@@ -21,6 +21,21 @@ func StartREPL(config *pokeapi.PokeAPIConfig) {
 	scanner := bufio.NewScanner(os.Stdin)
 
 	suppportedCommands = map[string]cliCommand{
+		"inspect": {
+			name:        "inspect <pokemon>",
+			description: "View information about a pokemon that has been caught",
+			callback:    commandInspect,
+		},
+		"catch": {
+			name:        "catch <pokemon>",
+			description: "Attempt to catch a pokemon by throwing a pokeball at it",
+			callback:    commandCatch,
+		},
+		"explore": {
+			name:        "explore <location area>",
+			description: "List the encounterable pokemons at a location",
+			callback:    commandExplore,
+		},
 		"map": {
 			name:        "map",
 			description: "Show the next 20 location areas",
@@ -63,7 +78,7 @@ func StartREPL(config *pokeapi.PokeAPIConfig) {
 			continue
 		}
 
-		err := command.callback(config)
+		err := command.callback(config, input[1:])
 		if err != nil {
 			fmt.Println(err)
 			continue

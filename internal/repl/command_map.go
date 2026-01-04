@@ -3,10 +3,14 @@ package repl
 import (
 	"fmt"
 
-	"github.com/sh4r10/pokedexcli/pokeapi"
+	"github.com/sh4r10/pokedexcli/internal/pokeapi"
 )
 
-func commandMapNext(config *pokeapi.PokeAPIConfig) error {
+func commandMapNext(config *pokeapi.PokeAPIConfig, args []string) error {
+	if len(args) > 0 {
+		return fmt.Errorf("unknown argument(s) for map: %v", args)
+	}
+
 	response, err := config.Client.GetLocationAreas(config.LocationAreaNextURL)
 	if err != nil {
 		return fmt.Errorf("An error occured while fetching data: %w", err)
@@ -22,7 +26,11 @@ func commandMapNext(config *pokeapi.PokeAPIConfig) error {
 	return nil
 }
 
-func commandMapPrevious(config *pokeapi.PokeAPIConfig) error {
+func commandMapPrevious(config *pokeapi.PokeAPIConfig, args []string) error {
+	if len(args) > 0 {
+		return fmt.Errorf("unknown argument(s) for mapb: %v", args)
+	}
+
 	if config.LocationAreaPrevURL == nil {
 		fmt.Println("You're on the first page")
 		return nil

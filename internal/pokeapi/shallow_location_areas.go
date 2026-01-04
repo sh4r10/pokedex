@@ -21,6 +21,16 @@ func (c *PokeAPIClient) GetLocationAreas(paginatedURL *string) (ShallowLocationA
 		url = *paginatedURL
 	}
 
+	var data ShallowLocationAreasResponse
+
+	// Check if entry in cache
+	cachedData, ok := c.cache.Get(url)
+	if ok {
+		if err := json.Unmarshal(cachedData, &data); err == nil {
+			return data, nil
+		}
+	}
+
 	req, err := http.NewRequest("GET", url, nil)
 	if err != nil {
 		return ShallowLocationAreasResponse{}, err
@@ -33,10 +43,13 @@ func (c *PokeAPIClient) GetLocationAreas(paginatedURL *string) (ShallowLocationA
 
 	defer res.Body.Close()
 
-	var data ShallowLocationAreasResponse
 	decoder := json.NewDecoder(res.Body)
 	if err := decoder.Decode(&data); err != nil {
 		return ShallowLocationAreasResponse{}, err
+	}
+
+	if data, err := json.Marshal(data); err == nil {
+		c.cache.Add(url, data)
 	}
 
 	return data, nil

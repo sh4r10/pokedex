@@ -1,14 +1,11 @@
 package main
 
 import (
-	"github.com/sh4r10/pokedexcli/pokeapi"
-	"github.com/sh4r10/pokedexcli/repl"
+	"github.com/sh4r10/pokedexcli/internal/pokeapi"
+	"github.com/sh4r10/pokedexcli/internal/repl"
 )
 
 func main() {
-	client := pokeapi.CreateClient()
-	config := pokeapi.PokeAPIConfig{
-		Client: client,
-	}
+	config := pokeapi.InitConfig()
 	repl.StartREPL(&config)
 }
