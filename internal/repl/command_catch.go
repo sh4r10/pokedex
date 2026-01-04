@@ -34,6 +34,7 @@ func commandCatch(config *pokeapi.PokeAPIConfig, args []string) error {
 	if chance < int(catchP*100) {
 		config.Pokedex[pokemonName] = pokemon
 		fmt.Printf("%v was caught!\n", pokemonName)
+		fmt.Println("you may now inspect it with the inspect command")
 		return nil
 	}
 

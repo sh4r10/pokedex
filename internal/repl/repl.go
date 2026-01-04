@@ -21,6 +21,11 @@ func StartREPL(config *pokeapi.PokeAPIConfig) {
 	scanner := bufio.NewScanner(os.Stdin)
 
 	suppportedCommands = map[string]cliCommand{
+		"pokedex": {
+			name:        "pokedex",
+			description: "View the contents of the pokedex",
+			callback:    commandPokedex,
+		},
 		"inspect": {
 			name:        "inspect <pokemon>",
 			description: "View information about a pokemon that has been caught",
